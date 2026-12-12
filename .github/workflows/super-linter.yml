@@ -6,6 +6,9 @@
 ###########################
 name: Lint Code Base
 
+permissions:
+  contents: read
+
 #
 # Documentation:
 # https://help.github.com/en/articles/workflow-syntax-for-github-actions
@@ -34,10 +37,6 @@ on:
 ###############
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      # matrix:
-      #   language:
     # Name the Job
     name: Lint Code Base
     # Set the agent to run on
@@ -57,8 +56,17 @@ jobs:
       ##########################
       # Checkout the code base #
       ##########################
+      - name: Harden Runner
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
+            44.226.107.201:443
+
       - name: Checkout Code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # super-linter needs the full git history to get the
           # list of files that changed across commits
@@ -68,7 +76,7 @@ jobs:
       # Run Linter against code base #
       ################################
       - name: Lint Code Base
-        uses: super-linter/super-linter@v9.0.0
+        uses: super-linter/super-linter@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # DEFAULT_BRANCH: master
@@ -83,17 +91,17 @@ jobs:
           LINTER_RULES_PATH: './'
           EDITORCONFIG_FILE_NAME: '.editorconfig'
           # JAVASCRIPT_ES_CONFIG_FILE: 'eslint.config.js'
-          CSS_FILE_NAME: '.stylelintrc.json'
+          # CSS_FILE_NAME: '.stylelintrc.json'
 
           # Valate Languages - Uncomment to Enable
           # JS/TS/JSON Disabled until ESLint in super-linter is updated
-          VALIDATE_HTML: true
+          # VALIDATE_HTML: true
           # VALIDATE_CSS: true
           # VALIDATE_JAVASCRIPT_ES: true
           # VALIDATE_JAVASCRIPT_STANDARD: true
           # VALIDATE_JSON: true
           # VALIDATE_XML: true
-          # VALIDATE_MARKDOWN: true
+          VALIDATE_MARKDOWN: true
           VALIDATE_YAML: true
           # VALIDATE_TYPESCRIPT_ES: true
           # VALIDATE_TYPESCRIPT_STANDARD: true

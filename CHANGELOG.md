@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.0.8] - 2026-12-11
+
 ### Changed
-- Update to node 25.3.0
+- Security Hardening
+- Update to node 26.12.1
 
 ### Removed
 -Remove `@shgysk8zer0/polyfills` as dev dependency (supported by node 25.3.0)

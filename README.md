@@ -62,7 +62,7 @@ npm i @aegisjsproject/attempt
 <script type="importmap">
   {
     "imports": {
-      "@aegisjsproject/attempt": "https://unpkg.com/@aegisjsproject/attempt@1.0.5/attempt.min.js"
+      "@aegisjsproject/attempt": "https://unpkg.com/@aegisjsproject/attempt@1.0.7/attempt.min.js"
     }
   }
 </script>
@@ -79,15 +79,17 @@ npm i @aegisjsproject/attempt
 | **`createSafeCallback`**                              | Alias of `createSafeAsyncCallback`.                                                                  |
 | **`succeed(value)`/`ok(value)`**                      | Force a frozen `[value, null]` tuple.                                                  |
 | **`fail(err)`/`err(error)`**                          | Force a frozen `[null, Error]` tuple (normalises non‑Error throws).                                  |
-| **`isAttemptResult(result)`**                         | Checks is a value is a valid `[value, error]` tuple as created by `succeed()` or `fail()`.           |
-| **`succeeded(result)`**                               | Checks is a value is a valid `[value, null]` tuple as created by `succeed()`.                        |
-| **`failed(result)`**                                  | Checks is a value is a valid `[null, error]` tuple as created by `fail()`.                           |
+| **`isAttemptResult(result)`**                         | Checks if a value is a valid `[value, error]` tuple as created by `succeed()` or `fail()`.           |
+| **`succeeded(result)`**                               | Checks if a value is a valid `[value, null]` tuple as created by `succeed()`.                        |
+| **`failed(result)`**                                  | Checks if a value is a valid `[null, error]` tuple as created by `fail()`.                           |
 | **`getResultValue(result)`**                          | Gets the `AttemptResult` value of a successful result.                                               |
 | **`getResultError(result)`**                          | Gets the `AttemptResult` error of a failed result.                                                   |
 | **`handleResultAsync(result, { success, failure })`** | Handles an `AttemptResult` asynchronously by invoking the appropriate callback.                      |
 | **`handleResultSync(result, { success, failure })`**  | Handles an `AttemptResult` synchronously by invoking the appropriate callback.                       |
 | **`throwIfFailed(result)`**                           | Handle errors the typical `try/catch` way by throwing the error in an `AttemptFailure`.              |
 | **`attemptAll(...callbacks)`**                        | Attempts to execute multiple callbacks sequentially, passing the result of each callback to the next.|
+| **`isNone(val)`**                                     | Checks if a value is the internal `NONE` sentinel used for unset value/error tuple slots.            |
+| **`getAttemptStatus(result)`**                        | Gets the boolean status (`ok`) of an `AttemptResult`.                                                |
 
 ## Requirements
 
@@ -175,7 +177,7 @@ safeParse('{Invalid JSON}');
 const { value, error, status, ok } = await safeFetch('/api', { method: 'GET' });
 
 const [value, error, ok] = await attemptAsync(fetch, '/api', { signal: AbortSignal.abort('Request cancelled') });
-if (error) { … }           // always an Error instance
+if (! ok) { … }            // always an Error instance
 else       { …value… }     // may be any value (even null/undefined)
 ```
 
