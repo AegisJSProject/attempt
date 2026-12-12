@@ -77,7 +77,7 @@ npm i @aegisjsproject/attempt
 | **`createSafeAsyncCallback(fn)`**                     | Decorates any function once → returns a proxy that **always** yields `Promise<[value, error]>`.      |
 | **`createSafeSyncCallback(fn)`**                      | Decorates a *sync* function → returns a proxy that yields `[value, error]`.                          |
 | **`createSafeCallback`**                              | Alias of `createSafeAsyncCallback`.                                                                  |
-| **`succeed(value)`/`ok(value)`**                      | Force a frozen `[value, null]` tuple.                                                  |
+| **`succeed(value)`/`ok(value)`**                      | Force a frozen `[value, null]` tuple.                                                                |
 | **`fail(err)`/`err(error)`**                          | Force a frozen `[null, Error]` tuple (normalises non‑Error throws).                                  |
 | **`isAttemptResult(result)`**                         | Checks if a value is a valid `[value, error]` tuple as created by `succeed()` or `fail()`.           |
 | **`succeeded(result)`**                               | Checks if a value is a valid `[value, null]` tuple as created by `succeed()`.                        |
