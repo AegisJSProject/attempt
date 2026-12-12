@@ -1,6 +1,6 @@
 {
   "name": "@aegisjsproject/attempt",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Run synchronous and asynchronous code without throwing errors",
   "keywords": [
     "try",
@@ -81,5 +81,8 @@
     "@shgysk8zer0/eslint-config": "^1.0.7",
     "eslint": "^10.0.2",
     "rollup": "^4.59.0"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
   }
 }
